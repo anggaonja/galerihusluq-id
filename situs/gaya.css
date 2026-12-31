@@ -58,7 +58,7 @@ nav.lebar { display: flex; gap: 4px; }
 .pintu span { position: absolute; inset: auto 0 0; padding: 90px 24px 24px; background: linear-gradient(transparent, #14100C 62%); color: var(--redup); }
 .pintu b { display: block; color: var(--emas); font-size: 27px; line-height: 1.35; }
 
-.malam { background: #17120F url("latar-malam.svg") center / cover; }
+.malam { background: linear-gradient(#1B1917, transparent 90px), url("latar-kelas.jpg") 85% 0 / cover, #17120F; }
 .saring { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .saring button { min-height: 46px; padding: 8px 20px; border: 2px solid #7B6A4C; border-radius: 12px; background: #17120F; color: var(--teks); font: 700 17px "DM Sans", sans-serif; cursor: pointer; }
 .saring button[aria-pressed=true] { background: var(--emas); border-color: var(--emas); color: var(--hitam); }
@@ -97,7 +97,7 @@ nav.lebar { display: flex; gap: 4px; }
 .jawab summary { padding: 17px 22px; font-weight: 700; font-size: 18px; cursor: pointer; }
 .jawab p { padding: 0 22px 20px; }
 
-.akhir { text-align: center; padding-bottom: clamp(150px, 19vw, 260px); background: url("bukit.svg") bottom / 100% auto no-repeat, linear-gradient(#1B1917, #4A2E12 55%, #C98A2B); }
+.akhir { text-align: center; padding-bottom: clamp(300px, 36vw, 560px); background: linear-gradient(#1B1917, transparent 120px), url("penutup.jpg") 68% 100% / cover, #120F0D; }
 .akhir .polos { grid-column: 1 / -1; background: none; display: grid; justify-items: center; gap: 20px; font-size: 20px; }
 .akhir .polos p { color: var(--teks); max-width: 34em; }
 .akhir .daftar { justify-content: center; }
@@ -117,5 +117,7 @@ nav.lebar { display: flex; gap: 4px; }
   .pintu a { aspect-ratio: 1; }
   .kosong img { aspect-ratio: 16 / 10; }
   .layar { height: 220px; }
+  .malam { background-position: 0 0, 60% 0; }
+  .akhir { padding-bottom: 350px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

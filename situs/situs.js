@@ -21,11 +21,19 @@
   const namaTombol = { kelas: "Daftar kelas ini", buku: "Pesan buku ini", grup: "Gabung grup" };
   const rincian = [["cocok", "Cocok untuk"], ["jadwal", "Jadwal"], ["pengajar", "Pengajar"], ["harga", "Harga"]];
 
+  // Kelas tanpa gambar memakai gambar sesuai kategorinya
+  const gambarKelas = kategori =>
+    /tajwid|tahsin/i.test(kategori) ? "kelas-tajwid.jpg"
+    : /qur|tahfi|tafsir/i.test(kategori) ? "kelas-quran.jpg"
+    : /akhlak|adab/i.test(kategori) ? "kelas-akhlak.jpg"
+    : "kelas-umum.jpg";
+
   const buatKartu = (jenis, item) => {
+    const gambar = item.gambar || (jenis === "kelas" ? gambarKelas(item.kategori || "") : "");
     const kartu = buat("article", "", "kartu");
-    if (item.gambar) {
+    if (gambar) {
       const img = buat("img");
-      img.src = item.gambar;
+      img.src = gambar;
       img.alt = jenis === "buku" ? `Sampul buku ${item.judul}` : "";
       img.loading = "lazy";
       kartu.append(img);

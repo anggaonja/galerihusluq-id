@@ -10,7 +10,7 @@
 //     jadwal: "Senin, 20.00",
 //     pengajar: "Nama pengajar",
 //     harga: "Rp...",
-//     gambar: "nama-file.jpg",           (taruh filenya di folder situs)
+//     gambar: "nama-file.jpg",           (taruh filenya di folder situs; kelas tanpa gambar memakai gambar kategorinya)
 //     tautan: "https://..."              (bila dihapus, tombol membuka WhatsApp atau Instagram)
 //   },
 
