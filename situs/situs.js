@@ -18,67 +18,80 @@
     return el;
   };
 
-  const namaTombol = { kelas: "Daftar kelas ini", buku: "Pesan buku ini", grup: "Gabung grup" };
-  const rincian = [["cocok", "Cocok untuk"], ["jadwal", "Jadwal"], ["pengajar", "Pengajar"], ["harga", "Harga"]];
+  const namaTombol = { kelas: "Tanya kelas ini", promo: "Pesan sekarang", buku: "Pesan buku ini", rekaman: "Tanya rekaman ini", grup: "Tanya grup ini" };
+  const namaTautan = { kelas: "Daftar kelas", promo: "Lihat promo", buku: "Lihat buku", rekaman: "Buka rekaman", grup: "Gabung grup" };
 
-  // Kelas tanpa gambar memakai gambar sesuai kategorinya
-  const gambarKelas = kategori =>
-    /tajwid|tahsin/i.test(kategori) ? "kelas-tajwid.jpg"
-    : /qur|tahfi|tafsir/i.test(kategori) ? "kelas-quran.jpg"
-    : /akhlak|adab/i.test(kategori) ? "kelas-akhlak.jpg"
-    : "kelas-umum.jpg";
+  const tombolTanya = (teks, item, jenis) => {
+    const tombol = buat("a", teks, "tombol");
+    const aman = /^https:\/\//.test(item.tautan || "");
+    pasangTautan(tombol, aman ? item.tautan : kontak(`Assalamu'alaikum, saya tertarik dengan ${jenis} "${item.judul}".`));
+    return tombol;
+  };
+
+  // Kotak kelas dan grup: keterangan muncul saat kursor di atas kotak, atau saat diketuk
+  const buatKotak = (jenis, item) => {
+    const kotak = buat("article", "", "kotak");
+    const img = buat("img");
+    img.src = item.gambar || "kelas-umum.jpg";
+    img.alt = "";
+    const isi = buat("div");
+    const h3 = buat("h3");
+    const buka = buat("button", item.judul);
+    buka.type = "button";
+    buka.setAttribute("aria-expanded", "false");
+    h3.append(buka);
+    const ket = buat("div", "", "ket");
+    if (item.keterangan) ket.append(buat("p", item.keterangan, item.segera ? "segera" : ""));
+    if (!item.segera) ket.append(tombolTanya((item.tautan ? namaTautan : namaTombol)[jenis], item, jenis));
+    isi.append(h3, ket);
+    kotak.append(img, isi);
+    buka.addEventListener("click", () => {
+      const terbuka = !kotak.classList.contains("buka");
+      for (const lain of kotak.parentElement.children) {
+        const ini = lain === kotak && terbuka;
+        lain.classList.toggle("buka", ini);
+        lain.querySelector("button").setAttribute("aria-expanded", ini);
+      }
+    });
+    return kotak;
+  };
+
+  const rupiah = angka => "Rp" + Number(angka).toLocaleString("id-ID");
+  // Promo berlaku sampai akhir hari di tanggal "sampai"
+  const berlaku = item => !item.sampai || new Date(`${item.sampai}T23:59:59+07:00`) >= new Date();
 
   const buatKartu = (jenis, item) => {
-    const gambar = item.gambar || (jenis === "kelas" ? gambarKelas(item.kategori || "") : "");
+    const gambar = item.gambar;
     const kartu = buat("article", "", "kartu");
     if (gambar) {
       const img = buat("img");
       img.src = gambar;
-      img.alt = jenis === "buku" ? `Sampul buku ${item.judul}` : "";
+      img.alt = jenis === "buku" ? `Sampul buku ${item.judul}` : jenis === "promo" ? item.judul : "";
       img.loading = "lazy";
       kartu.append(img);
     }
     const isi = buat("div");
     isi.append(buat("h3", item.judul));
     if (item.keterangan) isi.append(buat("p", item.keterangan));
-    const dl = buat("dl");
-    for (const [kunci, label] of rincian) {
-      if (!item[kunci]) continue;
-      const baris = buat("div");
-      baris.append(buat("dt", label), buat("dd", item[kunci]));
-      dl.append(baris);
+    if (item.hargaPromo) {
+      const harga = buat("p", "", "harga");
+      harga.append(buat("b", rupiah(item.hargaPromo)));
+      if (item.hargaNormal) harga.append(" ", buat("s", rupiah(item.hargaNormal)));
+      isi.append(harga);
+    } else if (item.harga) isi.append(buat("p", item.harga, "harga"));
+    if (item.sampai) {
+      const tanggal = new Date(`${item.sampai}T12:00:00+07:00`).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+      isi.append(buat("p", `Sampai ${tanggal}`));
     }
-    if (dl.children.length) isi.append(dl);
-    const tombol = buat("a", namaTombol[jenis], "tombol");
-    const aman = /^https:\/\//.test(item.tautan || "");
-    pasangTautan(tombol, aman ? item.tautan : kontak(`Assalamu'alaikum, saya tertarik dengan ${jenis} "${item.judul}".`));
-    isi.append(tombol);
+    isi.append(tombolTanya((item.tautan ? namaTautan : namaTombol)[jenis], item, jenis));
     kartu.append(isi);
     return kartu;
   };
 
   for (const wadah of document.querySelectorAll("[data-daftar]")) {
     const jenis = wadah.dataset.daftar;
-    const daftar = ISI[jenis] || [];
-    if (daftar.length) wadah.replaceChildren(...daftar.map(item => buatKartu(jenis, item)));
-  }
-
-  const kategori = [...new Set(ISI.kelas.map(k => k.kategori).filter(Boolean))];
-  if (kategori.length > 1) {
-    const saring = document.getElementById("saring");
-    const wadah = document.querySelector("[data-daftar=kelas]");
-    const pilih = nama => {
-      wadah.replaceChildren(...ISI.kelas.filter(k => nama === "Semua" || k.kategori === nama).map(k => buatKartu("kelas", k)));
-      for (const b of saring.children) b.setAttribute("aria-pressed", b.textContent === nama);
-    };
-    saring.replaceChildren(...["Semua", ...kategori].map(nama => {
-      const b = buat("button", nama);
-      b.type = "button";
-      b.addEventListener("click", () => pilih(nama));
-      return b;
-    }));
-    saring.hidden = false;
-    pilih("Semua");
+    const daftar = (ISI[jenis] || []).filter(berlaku);
+    if (daftar.length) wadah.replaceChildren(...daftar.map(item => ["kelas", "grup"].includes(jenis) ? buatKotak(jenis, item) : buatKartu(jenis, item)));
   }
 
   for (const a of document.querySelectorAll("[data-tanya]")) pasangTautan(a, kontak(a.dataset.tanya));

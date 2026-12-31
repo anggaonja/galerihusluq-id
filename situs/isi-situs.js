@@ -1,25 +1,38 @@
-// ISI SITUS: ubah kelas, buku, grup, dan nomor WhatsApp di file ini saja.
-// Selama daftar masih kosong, situs menampilkan "sedang disiapkan".
+// ISI SITUS: ubah kelas, grup, promo, buku, rekaman, dan nomor WhatsApp di file ini saja.
+// Selama daftar promo, buku, atau rekaman kosong, situs menampilkan "sedang disiapkan".
 //
-// Contoh satu kelas, buku, atau grup. Hanya "judul" yang wajib, baris lain boleh dihapus:
+// Contoh satu promo. Hanya "judul" yang wajib, baris lain boleh dihapus:
 //   {
-//     judul: "Nama kelas",
-//     kategori: "Tajwid",                (kelas saja; tombol saring muncul bila ada 2 kategori atau lebih)
+//     judul: "Nama barang",
 //     keterangan: "Penjelasan singkat",
-//     cocok: "Untuk siapa",
-//     jadwal: "Senin, 20.00",
-//     pengajar: "Nama pengajar",
-//     harga: "Rp...",
-//     gambar: "nama-file.jpg",           (taruh filenya di folder situs; kelas tanpa gambar memakai gambar kategorinya)
-//     tautan: "https://..."              (bila dihapus, tombol membuka WhatsApp atau Instagram)
+//     hargaNormal: 100000,               (angka saja, tanpa Rp dan titik; tampil dicoret)
+//     hargaPromo: 80000,
+//     sampai: "2027-01-31",              (tahun-bulan-tanggal; lewat tanggal ini promonya hilang sendiri)
+//     gambar: "nama-file.jpg",           (taruh filenya di folder situs)
+//     tautan: "https://..."              (bila dihapus, tombol membuka WhatsApp)
 //   },
+//
+// Buku dan rekaman: judul, keterangan, harga, gambar, tautan.
+// Kelas dan grup: judul, keterangan (muncul saat kotak disentuh), gambar, tautan, dan segera: true bila belum dibuka.
 
 const ISI = {
-  // Awali dengan 62, tanpa tanda + dan spasi. Biarkan kosong bila tidak dipakai.
-  whatsapp: "",
+  // Awali dengan 62, tanpa tanda + dan spasi.
+  whatsapp: "6285322770835",
   instagram: "galerihusluq",
 
-  kelas: [],
+  kelas: [
+    { judul: "Tadabbur", keterangan: "Tadabbur Bareng Muslimah (Tadabbur Husluq)", gambar: "kelas-akhlak.jpg" },
+    { judul: "Terjemah", keterangan: "AKAN DATANG", gambar: "kelas-tajwid.jpg", segera: true },
+    { judul: "Tahfiz", keterangan: "AKAN DATANG", gambar: "kelas-quran.jpg", segera: true },
+  ],
+
+  grup: [
+    { judul: "Kajian Ummu Muslimah", keterangan: "Kajian bersama untuk para ibu dan muslimah.", gambar: "grup-kajian.jpg" },
+    { judul: "30 Hari Baca Terjemah Bersama", keterangan: "Membaca terjemah Al-Quran bareng, selama 30 hari.", gambar: "grup-terjemah.jpg" },
+    { judul: "30 Hari Belajar Mengamalkan Al-Quran", keterangan: "Belajar membawa isi Al-Quran ke keseharian, selama 30 hari.", gambar: "grup-amal.jpg" },
+  ],
+
+  promo: [],
   buku: [],
-  grup: [],
+  rekaman: [],
 };
