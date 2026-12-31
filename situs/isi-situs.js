@@ -27,7 +27,7 @@ const ISI = {
   ],
 
   grup: [
-    { judul: "Kajian Ummu Muslimah", keterangan: "Kajian bersama untuk para ibu dan muslimah.", gambar: "grup-kajian.jpg" },
+    { judul: "Kajian Umum Muslimah", keterangan: "Kajian bersama yang terbuka untuk semua muslimah.", gambar: "grup-kajian.jpg" },
     { judul: "30 Hari Baca Terjemah Bersama", keterangan: "Membaca terjemah Al-Quran bareng, selama 30 hari.", gambar: "grup-terjemah.jpg" },
     { judul: "30 Hari Belajar Mengamalkan Al-Quran", keterangan: "Belajar membawa isi Al-Quran ke keseharian, selama 30 hari.", gambar: "grup-amal.jpg" },
   ],
